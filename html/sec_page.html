@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Никита — Менеджер проектов</title>
+  <meta name="description" content="Резюме: менеджер проектов Никита. Опыт, навыки, образование, контакты.">
+
+  <!-- ТЕМА И ПЕРЕХОДЫ: решение принимается до отрисовки — без вспышек и глитчей -->
+  <script>
+    // Тема до отрисовки — без светлой вспышки
+    const savedTheme = localStorage.getItem('siteTheme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    // Переходы между страницами:
+    // пришли со splash — плавно проявляемся; иначе — уводим на splash
+    if (sessionStorage.getItem('fromSplash') === '1') {
+      sessionStorage.removeItem('fromSplash');
+      document.documentElement.classList.add('page-in');
+    } else {
+      document.documentElement.classList.add('page-skip');
+      window.location.replace('first_page.html');
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+  <!-- ПОДКЛЮЧЕНИЕ СТИЛЕЙ -->
+  <link rel="stylesheet" href="../CSS/styles.css">
+</head>
+
+<body>
+
+  <!-- ШАПКА -->
+ <!-- ШАПКА -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo" id="logo-rotator" aria-label="Никита">
+      <!-- Стикеры заполняет logo-rotator.js; до его запуска показан фолбэк-текст -->
+      <span class="logo-stickers is-empty" id="logo-stickers" aria-hidden="true"></span>
+      <span class="logo-fallback" data-i18n="nav.logo">Никита</span>
+
+      <!-- Hover-блок: имя + пилюля «Фанат Metallica» -->
+      <span class="logo-hover">
+        <span class="logo-name" data-i18n="logo.name">Черных Никита</span>
+      </span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#about" data-i18n="nav.about" data-tooltip-i18n="tip.about" data-tooltip="Подробнее обо мне">Обо
+        мне</a>
+      <a href="#skills" data-i18n="nav.skills" data-tooltip-i18n="tip.skills"
+        data-tooltip="PM / QA / Аналитика">Навыки</a>
+      <a href="#experience" data-i18n="nav.experience" data-tooltip-i18n="tip.experience"
+        data-tooltip="Подробнее о моём опыте">Опыт</a>
+      <a href="#education" data-i18n="nav.education" data-tooltip-i18n="tip.education"
+        data-tooltip="Учеба / Курсы">Образование</a>
+      <a href="#contacts" data-i18n="nav.contacts" data-tooltip-i18n="tip.contacts"
+        data-tooltip="Как со мной связаться">Контакты</a>
+    </div>
+
+    <div class="nav-right">
+      <!-- Переключатель языка: бегунок .lang-slider JS добавит сам -->
+      <div class="lang-switch" role="group" aria-label="Язык / Language">
+        <button class="lang-btn active" id="lang-ru" type="button">RU</button>
+        <button class="lang-btn" id="lang-en" type="button">EN</button>
+      </div>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Тема / Theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot dot-green"></span>
+        <span data-i18n="hero.badge">Менеджер проектов</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span data-i18n="hero.greeting">Привет, я</span>
+        <span class="name-badge" data-i18n="hero.name">Никита</span>
+        <span data-i18n="hero.rest"> — запускаю продукты и выстраиваю процессы</span>
+      </h1>
+
+      <p class="hero-sub">
+        <span data-i18n="hero.sub1">Запускаю продукты в продакшен и выстраиваю процессы с нуля.</span><br>
+        <span data-i18n="hero.sub2">Работаю с командами, стейкхолдерами и релизами — от идеи до стабильного
+          результата</span>
+      </p>
+
+      <!-- <div class="hero-actions">
+        <a class="btn btn-dark" href="#contacts" data-i18n="hero.cta1">Связаться со мной</a>
+        <a class="btn btn-light" href="#experience" data-i18n="hero.cta2">Опыт работы</a>
+      </div> -->
+    </div>
+  </header>
+
+  <!-- БЕНТО-СЕТКА -->
+  <div class="bento">
+    <div class="container">
+      <div class="bento-grid">
+
+        <!-- ФОТО (клик — переворот) -->
+        <div class="card card-photo" id="card-photo" role="button" tabindex="0" aria-pressed="false"
+          aria-label="Карточка с фото — нажмите, чтобы перевернуть">
+          <div class="card-photo-inner">
+
+            <!-- ЛИЦО -->
+            <div class="card-face card-face--front">
+              <span class="flip-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 2v6h-6" />
+                  <path d="M21 8a9 9 0 1 0 .5 4" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+              </span>
+              <img src="../assets/photo_2026-10-26_00-02-35.png" alt="Фотография Никиты" data-i18n-alt="hero.photoAlt">
+              <h3 data-i18n="bento.photo.name">Никита</h3>
+              <p class="photo-desc" data-i18n="bento.photo.desc">Запускаю продукты и выстраиваю процессы — там, где
+                требования, сроки и люди пересекаются</p>
+              <div class="chips">
+                <span class="chip"><i class="dot dot-blue"></i><span data-i18n="bento.chip1">Проекты</span></span>
+                <span class="chip"><i class="dot dot-green"></i><span data-i18n="bento.chip2">QA</span></span>
+                <span class="chip"><i class="dot dot-orange"></i><span data-i18n="bento.chip3">Аналитика</span></span>
+              </div>
+            </div>
+
+            <!-- ОБОРОТ: контент со скриншота -->
+            <div class="card-face card-face--back">
+              <h4 data-i18n="about.title">Обо мне</h4>
+              <p data-i18n="about.p1">Менеджер проектов с опытом 2+ лет в разработке ПО: прошёл путь от тестировщика
+                до руководителя команды. Умею запускать продукты в продакшен, выстраивать процессы тестирования и
+                релизную политику с нуля, внедрять Scrum и управлять командой в Jira.</p>
+              <p data-i18n="about.p2">Помогаю бизнесу достигать целей: приоритизирую требования, синхронизирую ожидания
+                стейкхолдеров с возможностями команды, учитываю потребности пользователей и рыночные тренды при
+                развитии продукта.</p>
+              <ul class="flip-facts">
+                <li><strong data-i18n="facts.cityLabel">Город:</strong> <span data-i18n="facts.city">Краснодар</span>
+                </li>
+                <li><strong data-i18n="facts.expLabel">Опыт:</strong> <span data-i18n="facts.exp">2+ года в разработке
+                    ПО</span></li>
+                <li><strong data-i18n="facts.nowLabel">Сейчас:</strong> <span data-i18n="facts.now">менеджер проектов в
+                    Notamedia</span></li>
+                <li><strong data-i18n="facts.langLabel">Языки:</strong> <span data-i18n="facts.lang">русский,
+                    английский</span></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ОПЫТ: наведение — лента лет со скроллом -->
+        <div class="card card-exp">
+          <!-- Слой покоя -->
+          <div class="exp-front">
+            <p class="card-label" data-i18n="bento.exp.label">Опыт</p>
+            <div class="exp-value" data-i18n="bento.exp.value">2+</div>
+            <p class="exp-caption" data-i18n="bento.exp.caption">лет в разработке ПО</p>
+          </div>
+
+          <!-- Слой при наведении: таймлайн -->
+          <div class="exp-hover">
+            <p class="card-label" data-i18n="bento.exp.label">Опыт</p>
+            <ul class="exp-timeline">
+              <li>
+                <span class="tl-year" data-i18n="exp.tl.1y">2022</span>
+                <span class="tl-text" data-i18n="exp.tl.1">Курсы по тестированию и аналитике</span>
+              </li>
+              <li>
+                <span class="tl-year" data-i18n="exp.tl.2y">2024</span>
+                <span class="tl-text" data-i18n="exp.tl.2">QA Intern — Яндекс</span>
+              </li>
+              <li>
+                <span class="tl-year" data-i18n="exp.tl.3y">2025</span>
+                <span class="tl-text" data-i18n="exp.tl.3">QA Junior → QA Team Lead — Notamedia</span>
+              </li>
+              <li>
+                <span class="tl-year" data-i18n="exp.tl.4y">2026</span>
+                <span class="tl-text" data-i18n="exp.tl.4">Менеджер проектов — Notamedia</span>
+              </li>
+            </ul>
+          </div>
+
+          <span class="corner-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </span>
+        </div>
+
+        <!-- СЕЙЧАС / РАНЕЕ -->
+        <div class="card card-now">
+          <div class="now-tabs" role="tablist">
+            <span class="now-tab current" data-tab="now" data-i18n="bento.now.now" data-tooltip-i18n="bento.now.now"
+              data-tooltip="Сейчас">Сейчас</span>
+            <span class="now-tab" data-tab="prev" data-i18n="bento.now.prev" data-tooltip-i18n="bento.now.prev"
+              data-tooltip="Ранее">Ранее</span>
+
+            <!-- Стрелки: обе всегда видны на вкладке «Ранее», независимо от позиции прокрутки -->
+            <div class="exp-arrows">
+              <button class="exp-arrow" id="exp-arrow-left" type="button" aria-label="Прокрутить влево">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="m15 6-6 6 6 6" />
+                </svg>
+              </button>
+              <button class="exp-arrow" id="exp-arrow" type="button" aria-label="Прокрутить вправо">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="m9 6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="exp-viewport">
+            <!-- Слайд «Сейчас»: наведение — карточка компании, переход — только из тултипа -->
+            <div class="exp-slide is-active" data-slide="now" data-href="https://notamedia.ru"
+              data-desc-i18n="bento.tooltip.notamedia">
+              <p class="now-company">Notamedia</p>
+              <p class="now-role" data-i18n="bento.now.role">Менеджер проектов</p>
+              <p class="now-date" data-i18n="bento.now.date">с апр. 2026</p>
+            </div>
+
+            <!-- Слайд «Ранее» -->
+            <div class="exp-slide" data-slide="prev">
+              <div class="exp-track">
+                <div class="exp-item" data-href="https://notamedia.ru" data-desc-i18n="bento.tooltip.notamedia">
+                  <p class="now-company">Notamedia</p>
+                  <p class="now-role" data-i18n="bento.now.role2">QA Team Lead / QA Middle</p>
+                  <p class="now-date">21.08.2025 — 20.04.2026</p>
+                </div>
+
+                <div class="exp-item" data-href="https://notamedia.ru" data-desc-i18n="bento.tooltip.notamedia">
+                  <p class="now-company">Notamedia</p>
+                  <p class="now-role" data-i18n="bento.now.role3">QA Junior</p>
+                  <p class="now-date">11.01.2025 — 21.08.2025</p>
+                </div>
+
+                <div class="exp-item" data-href="https://yandex.ru" data-desc-i18n="bento.tooltip.yandex">
+                  <p class="now-company" data-i18n="exp.yandex">Яндекс</p>
+                  <p class="now-role" data-i18n="bento.now.role4">QA Intern</p>
+                  <p class="now-date">09.09.2024 — 21.12.2024</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <span class="corner-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M9 7h2M9 11h2M9 15h2M15 21v-6h4v6" />
+            </svg>
+          </span>
+        </div>
+
+        <!-- КОНТАКТЫ -->
+        <div class="card card-contacts" id="contacts">
+          <p class="card-label" data-i18n="bento.contacts.label">Контакты</p>
+          <div class="contact-tiles">
+            <a class="tile tile-highlight" href="https://t.me/niteboom" target="_blank" rel="noopener"
+              data-tooltip-i18n="tip.telegram" data-tooltip="Напишите мне в Telegram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+              <strong>Telegram</strong>
+              <span data-i18n="bento.tile.telSub">Написать →</span>
+            </a>
+
+            <a class="tile" href="mailto:nikitacernyh86@gmail.com" data-tooltip-i18n="tip.email"
+              data-tooltip="Напишите мне на почту">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m2 7 10 6L22 7" />
+              </svg>
+              <strong>Email</strong>
+              <span data-i18n="bento.tile.emailSub">Нажми, чтобы скопировать →</span>
+            </a>
+
+            <a class="tile" href="#" download data-tooltip-i18n="tip.cv" data-tooltip="Скачать резюме в PDF">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3" />
+              </svg>
+              <strong data-i18n="bento.tile.cv">Резюме</strong>
+              <span data-i18n="bento.tile.cvSub">Скачать в PDF</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <main>
+    </div>
+    </section>
+
+    <!-- ПЕРЕКЛЮЧАТЕЛЬ РАЗДЕЛОВ -->
+    <div class="section-switcher-wrap">
+      <div class="container">
+        <div class="section-switcher" role="tablist" aria-label="Разделы резюме">
+          <button class="switch-btn" type="button" role="tab" aria-selected="false" data-target="skills"
+            data-i18n="tabs.skills">Ключевые навыки</button>
+          <button class="switch-btn active" type="button" role="tab" aria-selected="true" data-target="experience"
+            data-i18n="tabs.experience">Опыт работы</button>
+          <button class="switch-btn" type="button" role="tab" aria-selected="false" data-target="education"
+            data-i18n="tabs.education">Образование</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- НАВЫКИ -->
+    <section class="section is-hidden" id="skills">
+      <div class="container reveal">
+        <h2 data-i18n="skills.title">Ключевые навыки</h2>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 data-i18n="skills.pm.title">Управление проектами</h3>
+            <span class="tag" data-i18n="skills.pm.t1">Scrum / Agile</span>
+            <span class="tag" data-i18n="skills.pm.t2">Релизная политика</span>
+            <span class="tag" data-i18n="skills.pm.t3">Планирование в Jira Structure</span>
+            <span class="tag" data-i18n="skills.pm.t4">Работа со стейкхолдерами</span>
+            <span class="tag" data-i18n="skills.pm.t5">ПМИ и ЧТЗ</span>
+            <span class="tag" data-i18n="skills.pm.t6">Приёмо-сдаточные испытания</span>
+          </div>
+          <div class="skill-group">
+            <h3 data-i18n="skills.qa.title">QA</h3>
+            <span class="tag" data-i18n="skills.qa.t1">Исследовательское тестирование</span>
+            <span class="tag" data-i18n="skills.qa.t2">Приёмочное тестирование</span>
+            <span class="tag" data-i18n="skills.qa.t3">Нагрузочное (JMeter)</span>
+            <span class="tag" data-i18n="skills.qa.t4">API (Postman)</span>
+            <span class="tag" data-i18n="skills.qa.t5">Тестовая документация</span>
+            <span class="tag" data-i18n="skills.qa.t6">Валидация требований</span>
+          </div>
+          <div class="skill-group">
+            <h3 data-i18n="skills.an.title">Аналитика и требования</h3>
+            <span class="tag">SQL</span>
+            <span class="tag" data-i18n="skills.an.t2">BPMN</span>
+            <span class="tag" data-i18n="skills.an.t3">REST API и JSON</span>
+            <span class="tag" data-i18n="skills.an.t4">User Stories</span>
+            <span class="tag" data-i18n="skills.an.t5">Acceptance Criteria</span>
+          </div>
+          <div class="skill-group">
+            <h3 data-i18n="skills.ld.title">Лидерство</h3>
+            <span class="tag" data-i18n="skills.ld.t1">Наставничество</span>
+            <span class="tag">1:1</span>
+            <span class="tag" data-i18n="skills.ld.t3">Онбординг</span>
+            <span class="tag" data-i18n="skills.ld.t4">Развитие команды</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 data-i18n="skills.tools.title">Инструменты</h3>
+          <span class="tag">Jira</span>
+          <span class="tag">Jira Structure</span>
+          <span class="tag">Confluence</span>
+          <span class="tag">Postman</span>
+          <span class="tag">JMeter</span>
+          <span class="tag">Graylog</span>
+          <span class="tag">Redash</span>
+          <span class="tag">Bitrix24</span>
+          <span class="tag">SQL</span>
+          <span class="tag" data-i18n="skills.tools.excel">MS Excel</span>
+          <span class="tag" data-i18n="skills.tools.ppt">MS PowerPoint</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОПЫТ -->
+    <section class="section" id="experience">
+      <div class="container reveal">
+        <h2 data-i18n="exp.title">Опыт работы</h2>
+
+        <div class="exp-cards" id="exp-cards">
+          <article class="job">
+            <div class="job-head">
+              <h3 data-i18n="exp.j1.role">Менеджер проектов</h3>
+              <span class="job-period">20.04.2026 — <span data-i18n="exp.now">настоящее время</span></span>
+            </div>
+            <p class="job-company">Notamedia</p>
+            <ul>
+              <li data-i18n="exp.j1.b1">Вывел систему в продуктивную среду, обеспечив доступность для пользователей.
+              </li>
+              <li data-i18n="exp.j1.b2">С нуля разработал и внедрил релизную политику: перевёл команду на спринты,
+                запустил регулярные ретроспективы.</li>
+              <li data-i18n="exp.j1.b3">Настроил планирование и оценку загрузки команды через Jira Structure.</li>
+              <li data-i18n="exp.j1.b4">Организовал коммуникацию с заказчиком: регулярные встречи, сбор обратной связи,
+                формирование требований.</li>
+              <li data-i18n="exp.j1.b5">Подготовил ПМИ и ЧТЗ, провёл приёмо-сдаточные испытания, валидировал замечания
+                и вносил корректировки.</li>
+              <li data-i18n="exp.j1.b6">Провёл адаптационные встречи с пользователями.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head">
+              <h3>QA Team Lead / QA Middle</h3>
+              <span class="job-period">21.08.2025 — 20.04.2026</span>
+            </div>
+            <p class="job-company">Notamedia</p>
+            <ul>
+              <li data-i18n="exp.j2.b1">Руководил командой: онбординг, наставничество, регулярные 1:1, разбор ошибок,
+                сбор обратной связи.</li>
+              <li data-i18n="exp.j2.b2">Запустил систему обучения: подобрал курсы для повышения квалификации команды.
+              </li>
+              <li data-i18n="exp.j2.b3">Спроектировал и внедрил ролевую модель доступа и матрицу прав — решение
+                согласовано с заказчиком и используется на проекте до сих пор.</li>
+              <li data-i18n="exp.j2.b4">Покрывал полный цикл тестирования релизов: функциональное, приёмочное, API
+                (Postman), нагрузочное (JMeter).</li>
+              <li data-i18n="exp.j2.b5">Готовил документацию для приёмо-сдаточных испытаний и валидировал замечания.
+              </li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head">
+              <h3>QA Junior</h3>
+              <span class="job-period">11.01.2025 — 21.08.2025</span>
+            </div>
+            <p class="job-company">Notamedia</p>
+            <ul>
+              <li data-i18n="exp.j3.b1">Сформировал тестовую документацию с нуля при полном отсутствии спецификаций.
+              </li>
+              <li data-i18n="exp.j3.b2">Разработал тестовые сценарии на базе исследовательского тестирования и анализа
+                поведения системы — закрыл ключевые риски.</li>
+              <li data-i18n="exp.j3.b3">Повысил качество документации: внедрил проверки на непротиворечивость и
+                выполнимость требований, организовал регулярные ревью.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head">
+              <h3>QA Intern</h3>
+              <span class="job-period">09.09.2024 — 21.12.2024</span>
+            </div>
+            <p class="job-company" data-i18n="exp.yandex">Яндекс</p>
+            <ul>
+              <li data-i18n="exp.j4.b1">Задокументировал более 100 тестовых сценариев — команда получила чёткие
+                критерии проверки функциональности.</li>
+              <li data-i18n="exp.j4.b2">Поддерживал аналитическую команду в тестировании и верификации документации.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ОБРАЗОВАНИЕ -->
+    <section class="section is-hidden" id="education">
+      <div class="container reveal">
+        <h2 data-i18n="edu.title">Образование</h2>
+
+        <article class="job">
+          <div class="job-head">
+            <h3 data-i18n="edu.uni">МГТУ · 3-й курс</h3>
+            <span class="job-period" data-i18n="edu.uniSpec">Прикладная информатика в экономике и юриспруденции</span>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3 data-i18n="edu.coursesTitle">Курсы</h3>
+          </div>
+          <ul>
+            <li data-i18n="edu.c1">«Тестирование ПО: Нагрузочное тестирование с помощью JMeter»</li>
+            <li data-i18n="edu.c2">QA Manual — Power Academy Education</li>
+            <li data-i18n="edu.c3">Мини-курс по тестированию ПО — Skillbox</li>
+            <li data-i18n="edu.c4">«Бизнес и системный анализ: с нуля до первых артефактов»</li>
+            <li data-i18n="edu.c5">«Проджект менеджмент 101» — pmclub</li>
+            <li data-i18n="edu.c6">«Погружение в SQL» — Sololern</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span data-i18n="footer.copyright">Сайт-резюме Черных Никиты · 2026 · Краснодар, Россия</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ПОДКЛЮЧЕНИЕ СКРИПТОВ (один раз, в самом конце) -->
+  <script src="../js/logo-rotator.js"></script>
+  <script src="../js/main.js"></script>
+
+</body>
+
+</html>
